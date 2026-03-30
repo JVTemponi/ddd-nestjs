@@ -1,0 +1,12 @@
+import { UserRepositoryInterface } from 'src/data/protocols/db/user/user-repository.interface';
+import { User } from '../../../domain/user/user';
+import { UserTransformer } from '../../../main/transformers/user/user.transformer';
+
+export class AddUserUseCase {
+    constructor(private readonly userRepo: UserRepositoryInterface) { }
+
+    async create(user: User) {
+        const userDb = await this.userRepo.create(user);
+        return UserTransformer.toUser(userDb);
+    }
+}
